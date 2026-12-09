@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="theme.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="theme.js?v=4"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -188,9 +188,8 @@
         <p class="lead">Upload a photo of a flower and the model names the most likely of 102 species. 95.3% accuracy on the validation set.</p>
       </div>
 
-      <!-- Desktop: the live app. Phones: a still and a link (see style.css, section 9). -->
+      <!-- Desktop: the live app. Phones: the results below and a link (see style.css, section 9). -->
       <iframe class="demo-live" data-gradio="https://reho-prince-flower-classifier.hf.space" src="https://reho-prince-flower-classifier.hf.space/" title="Flower Species Classifier, live demo" loading="lazy"></iframe>
-      <img class="frame demo-still" src="assets/case-clf-demo-sunflower.webp" width="1600" height="717" alt="The live demo naming a sunflower photo as Sunflower at 99%, with its top five predictions" loading="lazy">
       <p class="caption">The demo runs on Hugging Face and may take a moment to wake. <a href="https://huggingface.co/spaces/Reho-Prince/Flower_Classifier">Open the demo in a new tab</a></p>
 
       <dl class="meta">
@@ -208,7 +207,17 @@
         </div>
         <div class="beat">
           <h3>What came of it</h3>
-          <p>95.3% accuracy on the validation set after 10 epochs. There was no separate test set, so I report it as a validation figure. In the live demo, a sunflower photo comes back as Sunflower at 99%.</p>
+          <p>95.3% accuracy on the validation set after 10 epochs. There was no separate test set, so I report it as a validation figure. Two results from the live demo:</p>
+        </div>
+        <div class="pair">
+          <figure class="stack">
+            <img class="frame" src="assets/case-clf-result-sunflower.webp" width="1600" height="565" alt="The live demo naming a sunflower photo as Sunflower at 99%, ahead of Barbeton Daisy at 1%" loading="lazy">
+            <figcaption class="caption">Sunflower, 99% confident.</figcaption>
+          </figure>
+          <figure class="stack">
+            <img class="frame" src="assets/case-clf-result-hibiscus.webp" width="1240" height="570" alt="The live demo naming a red hibiscus as Hibiscus at 93%, ahead of Tree Mallow at 3%" loading="lazy">
+            <figcaption class="caption">Hibiscus, 93%. Second guess: Tree Mallow, a close relative, at 3%.</figcaption>
+          </figure>
         </div>
       </div>
       <!-- TODO: add the notebook or repo link here. -->
