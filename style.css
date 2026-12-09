@@ -1,0 +1,300 @@
+/* =========================================================
+   Rehoboth Princewill — portfolio stylesheet
+   One file for all three pages. Change a value here once and
+   every page follows (this is where the site stays DRY).
+   ========================================================= */
+
+/* ---------- 1. Design tokens (from the style guide) ----------
+   Each colour is written once as light-dark(LIGHT, DARK).
+   The browser picks the right one from color-scheme, which follows
+   the device setting, or the switch in the header (theme.js). */
+:root {
+  color-scheme: light dark;
+
+  --text:         light-dark(#121417, #E6E8EC);
+  --bg:           light-dark(#F5F6F8, #121417);
+  --main:         light-dark(#24324A, #C9D3E3);  /* H1, H2, links */
+  --muted:        light-dark(#4A5260, #A3ABB8);  /* labels, captions */
+  --accent:       light-dark(#2E4F8F, #93ACDB);  /* ONLY the email button + focus ring */
+  --button-text:  light-dark(#F5F6F8, #121417);
+  --button-hover: light-dark(#24324A, #A9BCE3);
+  --hairline:     light-dark(#DDE1E7, #2A2F37);  /* borders, dividers, image frames */
+  --panel:        light-dark(#ECEEF2, #1A1D22);  /* quiet fills (stat block) */
+
+  /* Type */
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body:    "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Space: 8px steps */
+  --s1: 8px;  --s2: 16px; --s3: 24px; --s4: 32px;
+  --s6: 48px; --s8: 64px; --s12: 96px;
+  --section-gap: var(--s8);
+  --gutter: var(--s3);
+  --radius: 8px;
+}
+
+/* Set by the header switch */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+@media (min-width: 760px) {
+  :root { --section-gap: var(--s12); --gutter: var(--s6); }
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 17px/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img, video, iframe { display: block; max-width: 100%; }
+
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--main);
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(32px, 3.2vw + 18px, 48px); line-height: 1.1; letter-spacing: -0.01em; }
+h2 { font-size: clamp(24px, 1.6vw + 17px, 32px); line-height: 1.2; }
+h3 { font: 600 18px/1.3 var(--font-body); margin: 0; }
+
+p { margin: 0; max-width: 65ch; }
+
+a {
+  color: var(--main);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip {
+  position: absolute; left: var(--s2); top: -100px;
+  background: var(--bg); padding: var(--s1) var(--s2);
+}
+.skip:focus { top: var(--s2); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* ---------- 3. Layout ---------- */
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+main { display: grid; gap: var(--section-gap); padding-block: var(--s6) var(--section-gap); }
+
+.stack    { display: grid; gap: var(--s2); }
+.stack-lg { display: grid; gap: var(--s3); }
+
+/* ---------- 4. Small text pieces ---------- */
+.label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.lead { font-size: 19px; }
+.caption { font-size: 14px; color: var(--muted); }
+
+.tag {
+  display: inline-block;
+  font: 500 12px/1.4 var(--font-body);
+  color: var(--muted);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 1px 6px;
+  vertical-align: middle;
+}
+
+/* ---------- 5. Header (same on every page) ---------- */
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding-block: var(--s3);
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* Wordmark: set in the heading font, so it switches colour with dark mode */
+.wordmark {
+  font: 500 24px/1 var(--font-display);
+  color: var(--main);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.wordmark span { color: var(--accent); }
+
+.site-nav { display: flex; align-items: center; gap: var(--s3); font-size: 15px; }
+.site-nav a { color: var(--text); text-decoration: none; }
+.site-nav a:hover,
+.site-nav a[aria-current="page"] { text-decoration: underline; }
+
+/* Light/dark switch: one icon that turns from moon (light mode)
+   into sun (dark mode). Both drawings sit in the same spot and swap. */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { border-color: var(--muted); }
+.theme-toggle svg {
+  grid-area: 1 / 1;
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+.theme-toggle .sun,
+:root[data-theme="dark"] .theme-toggle .moon { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+:root[data-theme="dark"] .theme-toggle .sun  { opacity: 1; transform: none; }
+
+/* ---------- 6. Buttons ---------- */
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 12px 20px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--button-text);
+  font: 500 16px/1.2 var(--font-body);
+  text-decoration: none;
+}
+.btn:hover { background: var(--button-hover); }
+
+/* ---------- 7. Images and media ---------- */
+.frame {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.wide { aspect-ratio: 16 / 9; object-fit: cover; }
+
+/* Section drawings (Work and About headers): one file per mode */
+.art { height: clamp(110px, 18vw, 180px); width: auto; }
+.art-dark,
+:root[data-theme="dark"] .art-light { display: none; }
+:root[data-theme="dark"] .art-dark  { display: block; }
+
+/* ---------- 8. Home: hero and cards ---------- */
+.hero { display: grid; gap: var(--s3); padding-top: var(--s4); }
+.hero h1 { max-width: 20ch; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--s3);
+}
+.card { display: grid; gap: 12px; align-content: start; }
+.card h3 { font: 500 22px/1.2 var(--font-display); color: var(--main); }
+.card p { font-size: 15px; line-height: 1.55; }
+
+/* The two-number block used for the FlyRank case */
+.stat {
+  aspect-ratio: 16 / 9;
+  max-width: 520px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+}
+.stat div { display: grid; gap: 4px; justify-items: center; text-align: center; padding: var(--s1); }
+.stat div + div { border-left: 1px solid var(--hairline); }
+.stat b { font: 500 clamp(32px, 4vw, 44px)/1 var(--font-display); color: var(--main); }
+.stat span { font-size: 12px; line-height: 1.35; color: var(--muted); max-width: 16ch; }
+
+/* ---------- 9. Work: cases ---------- */
+.case-index { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); font-size: 15px; padding: 0; margin: 0; list-style: none; }
+
+.case {
+  display: grid;
+  gap: var(--s4);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--hairline);
+  scroll-margin-top: var(--s3);
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--s2) var(--s3);
+  border-block: 1px solid var(--hairline);
+  padding-block: var(--s2);
+  margin: 0;
+}
+.meta div { display: grid; gap: 2px; font-size: 15px; }
+.meta dd { margin: 0; }
+
+.beats { display: grid; gap: var(--s4); max-width: 68ch; }
+.beat { display: grid; gap: var(--s1); }
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s2);
+}
+
+/* Live demo: full app on desktop, a still + link on phones */
+.demo-live { width: 100%; height: 780px; border: 1px solid var(--hairline); border-radius: var(--radius); }
+.demo-still { display: none; }
+@media (max-width: 759px) {
+  .demo-live  { display: none; }
+  .demo-still { display: block; }
+}
+
+/* ---------- 10. About ---------- */
+.about {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--s4) var(--s6);
+  align-items: start;
+}
+.portrait { max-width: 340px; aspect-ratio: 4 / 5; object-fit: cover; }
+.list { display: grid; gap: 6px; padding: 0; margin: 0; list-style: none; font-size: 16px; }
+
+/* ---------- 11. Contact (same on every page) ---------- */
+.contact .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s3);
+  padding-block: var(--s4) var(--s6);
+  border-top: 1px solid var(--hairline);
+}
+.contact h2 { font-size: 22px; }
+.contact .links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); font-size: 15px; }
+.contact .address { width: 100%; font-size: 14px; color: var(--muted); }

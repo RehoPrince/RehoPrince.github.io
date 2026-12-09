@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- SHARED HEAD: same on all three pages, except <title>, description and og:url -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rehoboth Princewill · ML and XR developer</title>
+  <meta name="description" content="I measure first, then build interactive experiences around what the data shows. Machine Learning and Extended Reality in Python and Unity.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rehoboth Princewill · ML and XR developer">
+  <meta property="og:description" content="I measure first, then build interactive experiences around what the data shows.">
+  <meta property="og:url" content="https://rehoprince.github.io/">
+  <meta property="og:image" content="https://rehoprince.github.io/assets/share-preview.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="theme.js?v=3"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <!-- SHARED HEADER: same on all three pages; only aria-current moves -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Rehoboth Princewill<span>.</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="work.html">Work</a>
+        <a href="about.html">About</a>
+        <button class="theme-toggle" type="button" hidden aria-label="Switch colour mode">
+          <svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="wrap">
+
+    <section class="hero" aria-labelledby="claim">
+      <p class="label">ML + XR · Unity · Python</p>
+      <h1 id="claim">I measure first, then build interactive experiences around what the data shows.</h1>
+      <p class="lead">I build intelligent, immersive applications at the intersection of Machine Learning and Extended Reality. I translate complex data into unique, interactive user experiences.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:rehoprincewill@gmail.com?subject=Remote%20role%20%E2%80%94%20via%20portfolio">Email me about a role</a>
+        <a href="work.html">See the work</a>
+      </div>
+    </section>
+
+    <section class="stack-lg" aria-labelledby="selected">
+      <h2 id="selected" class="label">Selected work</h2>
+      <div class="cards">
+
+        <article class="card">
+          <!-- TODO: swap this block for the chart once the anonymised FlyRank data is plotted -->
+          <div class="stat" role="img" aria-label="Declining pages had about 3 times the prior-month impressions and were about 71 days younger">
+            <div><b>3×</b><span>prior-month impressions on declining pages</span></div>
+            <div><b>71</b><span>days younger than pages that held steady</span></div>
+          </div>
+          <p class="label">FlyRank internship · Python</p>
+          <h3>Ranking Signal Analysis</h3>
+          <p>Pages that lost impressions had about 3× the prior-month impressions of pages that held steady, and were about 71 days younger.</p>
+          <a href="work.html#ranking-signals">Read the case</a>
+        </article>
+
+        <article class="card">
+          <img class="frame wide" src="assets/case-vr-03-booths.webp" width="1024" height="576" alt="The VR carnival seen from inside, with the ball toss booth and other stalls" loading="lazy">
+          <p class="label">Unity · Meta XR SDK · Quest 2</p>
+          <h3>Carnival Games VR</h3>
+          <p>Three physics booths for Meta Quest 2, played with the controllers.</p>
+          <!-- TODO: add the measured number to the line above (for example frame rate on Quest 2, or how many people played it) -->
+          <a href="work.html#carnival-vr">Read the case</a>
+        </article>
+
+        <article class="card">
+          <img class="frame wide" src="assets/case-geo-01-anchored.webp" width="1600" height="900" alt="A branded cube floating above a parking lot, anchored to one location" loading="lazy">
+          <p class="label">Unity · AR Foundation · Geospatial API</p>
+          <h3>Geo-anchored AR ad <span class="tag">Prototype</span></h3>
+          <p>A branded object pinned above one New York street that holds its place as you walk up.</p>
+          <!-- TODO: add the measured number to the line above (for example anchor accuracy or trigger range) -->
+          <a href="work.html#geo-ar">Read the case</a>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SHARED CONTACT: same on all three pages -->
+  <footer class="contact">
+    <div class="wrap">
+      <h2>Hiring for a remote ML or XR role?</h2>
+      <div class="links">
+        <a class="btn" href="mailto:rehoprincewill@gmail.com?subject=Remote%20role%20%E2%80%94%20via%20portfolio">Email me about a role</a>
+        <a href="https://www.linkedin.com/in/rehoboth-princewill-5583aa356">LinkedIn</a>
+        <a href="https://github.com/RehoPrince">GitHub</a>
+      </div>
+      <p class="address">rehoprincewill@gmail.com</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- SHARED HEAD: same on all three pages, except <title>, description and og:url -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work · Rehoboth Princewill</title>
+  <meta name="description" content="Four builds across Machine Learning and Extended Reality, each with the problem, what I did and decided, and what came of it.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Work · Rehoboth Princewill">
+  <meta property="og:description" content="I measure first, then build interactive experiences around what the data shows.">
+  <meta property="og:url" content="https://rehoprince.github.io/work.html">
+  <meta property="og:image" content="https://rehoprince.github.io/assets/share-preview.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="theme.js?v=3"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <!-- SHARED HEADER: same on all three pages; only aria-current moves -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Rehoboth Princewill<span>.</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="work.html" aria-current="page">Work</a>
+        <a href="about.html">About</a>
+        <button class="theme-toggle" type="button" hidden aria-label="Switch colour mode">
+          <svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="wrap">
+
+    <section class="stack-lg" aria-labelledby="work-title">
+      <div>
+        <img class="art art-light" src="assets/work-header-light.svg" width="684" height="443" alt="">
+        <img class="art art-dark" src="assets/work-header-dark.svg" width="684" height="443" alt="">
+      </div>
+      <h1 id="work-title">Work</h1>
+      <p class="lead">Four builds, strongest first. Each one covers the problem, what I did and decided, and what came of it.</p>
+      <ul class="case-index">
+        <li><a href="#ranking-signals">Ranking Signal Analysis</a></li>
+        <li><a href="#carnival-vr">Carnival Games VR</a></li>
+        <li><a href="#geo-ar">Geo-anchored AR ad</a></li>
+        <li><a href="#flower-classifier">Flower Species Classifier</a></li>
+      </ul>
+    </section>
+
+    <!-- ===================== CASE 1 ===================== -->
+    <article class="case" id="ranking-signals" aria-labelledby="c1">
+      <div class="stack">
+        <p class="label">Case 1 · FlyRank internship</p>
+        <h2 id="c1">Ranking Signal Analysis</h2>
+        <p class="lead">Pages that lost impressions had about 3× the prior-month impressions of pages that held steady, and were about 71 days younger.</p>
+      </div>
+
+      <!-- TODO: replace this block with the chart (declining #24324A, steady #93ACDB),
+           then embed the signal explorer once it is exported as Plotly HTML, e.g.
+           <iframe class="demo-live" src="demos/signal-explorer.html" title="Signal explorer"></iframe> -->
+      <div class="stat" role="img" aria-label="Declining pages had about 3 times the prior-month impressions and were about 71 days younger">
+        <div><b>3×</b><span>prior-month impressions on declining pages</span></div>
+        <div><b>71</b><span>days younger than pages that held steady</span></div>
+      </div>
+
+      <dl class="meta">
+        <div><dt class="label">Context</dt><dd>FlyRank ML internship</dd></div>
+        <div><dt class="label">Method</dt><dd>Group comparison on medians</dd></div>
+        <div><dt class="label">Stack</dt><dd>Python</dd></div>
+      </dl>
+
+      <div class="beats">
+        <div class="beat">
+          <h3>The problem</h3>
+          <p>Which content and performance signals go with a recent drop in impressions? I defined a drop as the current 30 days falling more than 20% below the previous 30.</p>
+        </div>
+        <div class="beat">
+          <h3>What I did and decided</h3>
+          <p>I compared declining and non-declining pages using medians, not averages, because impressions are heavily skewed and a few high-traffic pages pull the average. I ruled out a correlation matrix because some fields are categorical. I tested impressions, clicks, sessions, content age, days since update and word count.</p>
+        </div>
+        <div class="beat">
+          <h3>What came of it</h3>
+          <p>Declining pages had about 3× the prior-30-day impressions and were about 71 days younger. Word count differed by about 70 words, which I judged not meaningful.</p>
+          <!-- TODO: add one line on the decision this analysis led to.
+               TODO: stress-test the content-age finding (new pages spiking, then settling) before publishing. -->
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="mailto:rehoprincewill@gmail.com?subject=Remote%20role%20%E2%80%94%20via%20portfolio">Discuss this build — email me</a>
+        <a href="#carnival-vr">Next: Carnival Games VR</a>
+      </div>
+    </article>
+
+    <!-- ===================== CASE 2 ===================== -->
+    <article class="case" id="carnival-vr" aria-labelledby="c2">
+      <div class="stack">
+        <p class="label">Case 2 · 2022</p>
+        <h2 id="c2">Carnival Games VR</h2>
+        <p class="lead">A VR carnival for Meta Quest 2 with three physics booths: bowling, ball toss and whac-a-mole.</p>
+      </div>
+
+      <video class="frame wide" controls muted playsinline preload="none" poster="assets/case-vr-01-whack.webp" width="1024" height="576">
+        <source src="assets/case-vr-clip.mp4" type="video/mp4">
+        <img src="assets/case-vr-01-whack.webp" alt="First-person VR view: the player's virtual hand reaches past the mallet as a mole pops up">
+      </video>
+
+      <dl class="meta">
+        <div><dt class="label">Role</dt><dd>Interactions and gameplay</dd></div>
+        <div><dt class="label">Team</dt><dd>Two</dd></div>
+        <div><dt class="label">Platform</dt><dd>Meta Quest 2</dd></div>
+        <div><dt class="label">Stack</dt><dd>Unity, C#, Meta XR SDK</dd></div>
+      </dl>
+
+      <div class="beats">
+        <!-- TODO: "The problem" beat — why you built it. -->
+        <div class="beat">
+          <h3>What I did and decided</h3>
+          <p>I programmed every interaction and gameplay mechanic with the Meta XR SDK while my teammate built the 3D art. Everything is played with Quest 2 controllers: physics grab-and-throw bowling, a ball toss booth, and two whac-a-mole machines with a grabbable mallet, hit detection, pop-up moles and score displays.</p>
+          <!-- TODO: add two or three decisions: what you tuned for comfort, what you cut. -->
+        </div>
+        <div class="pair">
+          <img class="frame wide" src="assets/case-vr-02-bowling.webp" width="1024" height="576" alt="VR bowling booth with pins knocked over by a thrown ball" loading="lazy">
+          <img class="frame wide" src="assets/case-vr-03-booths.webp" width="1024" height="576" alt="Wide view of the VR carnival booths" loading="lazy">
+        </div>
+        <!-- TODO: "What came of it" beat — the result you measured (frame rate on Quest 2, or how many people played it). -->
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="mailto:rehoprincewill@gmail.com?subject=Remote%20role%20%E2%80%94%20via%20portfolio">Discuss this build — email me</a>
+        <a href="#geo-ar">Next: Geo-anchored AR ad</a>
+      </div>
+    </article>
+
+    <!-- ===================== CASE 3 ===================== -->
+    <article class="case" id="geo-ar" aria-labelledby="c3">
+      <div class="stack">
+        <p class="label">Case 3 · Self-initiated prototype</p>
+        <h2 id="c3">Geo-anchored AR ad <span class="tag">Prototype</span></h2>
+        <p class="lead">A branded 3D object pinned above one street in New York, visible only at that location.</p>
+      </div>
+
+      <video class="frame wide" controls muted playsinline preload="none" poster="assets/case-geo-01-anchored.webp" width="1280" height="720">
+        <source src="assets/case-geo-clip.mp4" type="video/mp4">
+        <img src="assets/case-geo-01-anchored.webp" alt="A branded cube floating above a parking lot, anchored to one location">
+      </video>
+
+      <dl class="meta">
+        <div><dt class="label">Type</dt><dd>Self-initiated prototype</dd></div>
+        <div><dt class="label">Location</dt><dd>Baldwin Street, New York</dd></div>
+        <div><dt class="label">Stack</dt><dd>Unity, AR Foundation, ARCore Geospatial API</dd></div>
+      </dl>
+
+      <div class="beats">
+        <div class="beat">
+          <h3>The problem</h3>
+          <p>Can a brand message be pinned to a real-world location so it appears only there?</p>
+        </div>
+        <div class="beat">
+          <h3>What I did and decided</h3>
+          <p>I anchored a branded 3D cube above a set location on Baldwin Street, New York. It stays fixed as the viewer walks up and looks around. The AT&amp;T branding is for the demo only; this was not a client project.</p>
+          <!-- TODO: add how the location triggers the content. -->
+        </div>
+        <!-- TODO: "What came of it" beat — the result you measured (anchor accuracy, trigger range, devices tested). -->
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="mailto:rehoprincewill@gmail.com?subject=Remote%20role%20%E2%80%94%20via%20portfolio">Discuss this build — email me</a>
+        <a href="#flower-classifier">Next: Flower Species Classifier</a>
+      </div>
+    </article>
+
+    <!-- ===================== CASE 4 ===================== -->
+    <article class="case" id="flower-classifier" aria-labelledby="c4">
+      <div class="stack">
+        <p class="label">Case 4 · Live demo</p>
+        <h2 id="c4">Flower Species Classifier</h2>
+        <p class="lead">Upload a photo of a flower and the model names the most likely of 102 species. 95.3% accuracy on the validation set.</p>
+      </div>
+
+      <!-- Desktop: the live app. Phones: a still and a link (see style.css, section 9). -->
+      <iframe class="demo-live" data-gradio="https://reho-prince-flower-classifier.hf.space" src="https://reho-prince-flower-classifier.hf.space/" title="Flower Species Classifier, live demo" loading="lazy"></iframe>
+      <img class="frame demo-still" src="assets/case-clf-demo-sunflower.webp" width="1600" height="717" alt="The live demo naming a sunflower photo as Sunflower at 99%, with its top five predictions" loading="lazy">
+      <p class="caption">The demo runs on Hugging Face and may take a moment to wake. <a href="https://huggingface.co/spaces/Reho-Prince/Flower_Classifier">Open the demo in a new tab</a></p>
+
+      <dl class="meta">
+        <div><dt class="label">Data</dt><dd>Oxford 102 Flowers (Udacity's split)</dd></div>
+        <div><dt class="label">Model</dt><dd>DenseNet-161, transfer learning</dd></div>
+        <div><dt class="label">Stack</dt><dd>Python, PyTorch, Gradio</dd></div>
+      </dl>
+
+      <div class="beats">
+        <!-- TODO: "The problem" beat. Suggested wording to approve or rewrite:
+             "Can a model name a flower's species from one ordinary photo, across 102 species that often look alike?" -->
+        <div class="beat">
+          <h3>What I did and decided</h3>
+          <p>I used transfer learning: I froze a pretrained DenseNet-161 and trained a new classifier head (2208 → 1024 → 102, dropout 0.5) with the Adam optimiser. I augmented the training images with rotation, random crops and flips, then put the model behind a Gradio app on Hugging Face Spaces so anyone can try it.</p>
+        </div>
+        <div class="beat">
+          <h3>What came of it</h3>
+          <p>95.3% accuracy on the validation set after 10 epochs. There was no separate test set, so I report it as a validation figure. In the live demo, a sunflower photo comes back as Sunflower at 99%.</p>
+        </div>
+      </div>
+      <!-- TODO: add the notebook or repo link here. -->
+
+      <div class="actions">
+        <a class="btn" href="mailto:rehoprincewill@gmail.com?subject=Remote%20role%20%E2%80%94%20via%20portfolio">Discuss this build — email me</a>
+        <a href="#content">Back to the top</a>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- SHARED CONTACT: same on all three pages -->
+  <footer class="contact">
+    <div class="wrap">
+      <h2>Hiring for a remote ML or XR role?</h2>
+      <div class="links">
+        <a class="btn" href="mailto:rehoprincewill@gmail.com?subject=Remote%20role%20%E2%80%94%20via%20portfolio">Email me about a role</a>
+        <a href="https://www.linkedin.com/in/rehoboth-princewill-5583aa356">LinkedIn</a>
+        <a href="https://github.com/RehoPrince">GitHub</a>
+      </div>
+      <p class="address">rehoprincewill@gmail.com</p>
+    </div>
+  </footer>
+</body>
+</html>
